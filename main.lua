@@ -8,13 +8,12 @@ function love.load()
 end
 
 function love.update(dt)
-    item_spawner.update(dt)
     player.update(dt)
 end
 
 function love.draw()
-    item_spawner.draw()
     debug.show_fps()
+    item_spawner.draw()
     player.draw()
 end
 

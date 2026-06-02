@@ -1,28 +1,23 @@
 local item_spawner = {}
 
-local circles = {}
-local spawn_timer = 0
-local spawn_interval = 0.01
+local x = {}
+local y = {}
 
-function item_spawner.update(dt)
-    spawn_timer = spawn_timer + dt
-    while spawn_timer >= spawn_interval do
-        spawn_timer = spawn_timer - spawn_interval
+local count = 1000
 
-        table.insert(circles, {
-            x = math.random(0, 1280),
-            y = math.random(0, 720)
-        })
-    end
+for i = 1, count do
+    x[i] = math.random(0, 1280)
+    y[i] = math.random(0, 720)
 end
 
 function item_spawner.draw()
     love.graphics.setColor(1, 0, 0)
-    for _, c in ipairs(circles) do
-        love.graphics.circle("fill", c.x, c.y, 10)
+    for i = 1, count do
+        love.graphics.circle("fill", x[i], y[i], 10)
     end
+
     love.graphics.setColor(1, 1, 1)
-    love.graphics.print("Count: " .. #circles, 10, 20)
+    love.graphics.print("Count: " .. #x, 10, 20)
 end
 
 return item_spawner
