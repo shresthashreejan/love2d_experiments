@@ -12,6 +12,7 @@ function player.update(dt)
 end
 
 function player.draw()
+    love.graphics.setColor(1, 1, 1)
     love.graphics.rectangle("fill", player.x, player.y, 20, 20)
 end
 
