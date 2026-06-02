@@ -1,10 +1,10 @@
 local player = {}
 local speed = 400
-local screenW, screenH = love.graphics.getDimensions()
 
 function player.load()
-    player.x = screenW / 2
-    player.y = screenH / 2
+    local screenWidth, screenHeight = love.graphics.getDimensions()
+    player.x = screenWidth / 2
+    player.y = screenHeight / 2
 end
 
 function player.update(dt)

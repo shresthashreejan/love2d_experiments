@@ -1,3 +1,5 @@
+local debug = require("src.debug")
+local input = require("src.input")
 local player = require("src.player")
 
 function love.load()
@@ -9,12 +11,10 @@ function love.update(dt)
 end
 
 function love.draw()
-    love.graphics.print("FPS: " .. tostring(love.timer.getFPS()), 10, 10)
+    debug.showFPS()
     player.draw()
 end
 
 function love.keypressed(key)
-    if key == "escape" then
-        love.event.quit()
-    end
+    input.handler(key)
 end
